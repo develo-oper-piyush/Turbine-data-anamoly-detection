@@ -1,52 +1,116 @@
-# Turbine Anomaly Detection Using Machine Learning
+# Turbine Anomaly Detection
 
-This project detects abnormal patterns in turbine sensor data using a simple machine learning approach.
-It uses the NASA C-MAPSS turbofan engine dataset and applies Isolation Forest to identify unusual sensor readings.
+An unsupervised machine learning system for detecting anomalous patterns in turbine sensor data using the Isolation Forest algorithm. This project identifies unusual sensor readings that may indicate engine degradation, faulty sensors, or abnormal operating conditions.
 
-## Project Goal
+## Overview
 
-The goal is to find readings that do not follow the normal pattern of engine behavior.
-These unusual readings may represent early signs of degradation, faulty sensor behavior, or abnormal engine conditions.
+This project applies anomaly detection to the NASA C-MAPSS (Turbofan Engine Degradation Simulation) dataset. Using Isolation Forest, the system identifies sensor readings that deviate from normal engine behavior patterns without requiring labeled failure data.
 
 ## Dataset
 
-This project uses the NASA Turbofan Engine Degradation Dataset, also known as C-MAPSS.
+The project uses the **NASA Turbofan Engine Degradation Dataset (C-MAPSS)**, specifically the FD001 training set:
 
-The file used in this project is:
+- **Engine Units**: Multiple turbofan engines
+- **Cycles**: Operating steps or time periods
+- **Operating Settings**: `setting_1`, `setting_2`, `setting_3`
+- **Sensors**: 21 sensor measurements per cycle
 
-- `train_FD001.txt`
+## Features
 
-The dataset contains:
+- Data preprocessing with missing value handling
+- MinMax normalization (0-1 scaling)
+- Isolation Forest anomaly detection
+- Sensor visualization and analysis
+- Interactive Streamlit dashboard for real-time analysis
 
-- `unit`: engine number
-- `cycle`: time step or operating cycle
-- `setting_1`, `setting_2`, `setting_3`: operating settings
-- `sensor_1` to `sensor_21`: sensor measurements collected from the engine
+## Project Structure
 
-The dataset does not contain column names in the file, so the project adds them manually.
+```
+├── turbine_anomaly_detection.py    # Standalone Python script
+├── turbine_anomaly_detection.ipynb # Jupyter notebook version
+├── app.py                          # Streamlit dashboard
+├── train_FD001.txt                 # Dataset file
+├── requirements.txt                # Python dependencies
+└── README.md                       # This file
+```
 
-## Files in This Project
+## Installation
 
-- `turbine_anomaly_detection.py`: standalone Python script
-- `turbine_anomaly_detection.ipynb`: notebook version of the same workflow
-- `train_FD001.txt`: dataset file
+1. Clone the repository:
 
-## What the Code Does
+```bash
+git clone <repository-url>
+cd turbine-anomaly-detection
+```
 
-The code follows these main steps:
+2. Install dependencies:
 
-1. Import libraries
-2. Load the dataset
-3. Add column names manually
-4. Clean and preprocess the data
-5. Scale the values using MinMaxScaler
-6. Plot sensor behavior over time
-7. Train an Isolation Forest model
-8. Predict anomalies
-9. Highlight anomalies in a graph
-10. Print the anomaly count and preview the data
+```bash
+pip install -r requirements.txt
+```
 
-## Why Preprocessing Is Needed
+## Usage
+
+### Option 1: Run the Python Script
+
+```bash
+python turbine_anomaly_detection.py
+```
+
+### Option 2: Run the Jupyter Notebook
+
+```bash
+jupyter notebook turbine_anomaly_detection.ipynb
+```
+
+### Option 3: Run the Streamlit Dashboard
+
+```bash
+streamlit run app.py
+```
+
+## Methodology
+
+### Data Preprocessing
+
+- Removes fully empty columns
+- Handles missing values with median imputation
+- Applies MinMax scaling to normalize sensor values to [0, 1] range
+
+### Anomaly Detection
+
+The system uses Isolation Forest with the following parameters:
+
+- **Algorithm**: Isolation Forest
+- **Contamination Rate**: 5%
+- **Random State**: 42 (for reproducibility)
+
+### Output Classification
+
+The model classifies sensor readings as:
+
+- **Normal (1)**: Standard engine behavior
+- **Anomaly (-1)**: Unusual readings indicating potential issues
+
+## Dependencies
+
+- pandas >= 2.0.0
+- numpy >= 1.24.0
+- scikit-learn >= 1.3.0
+- matplotlib >= 3.7.0
+- plotly >= 5.17.0
+- streamlit >= 1.28.0
+
+See `requirements.txt` for installation details.
+
+## License
+
+MIT License
+
+## References
+
+- Saxena, A., Goebel, K. (2008). "Turbofan Engine Degradation Simulation Data Set". NASA Ames Research Center.
+- Liu, F. T., Ting, K. M., Zhou, Z. H. (2008). "Isolation Forest". IEEE Transactions on Knowledge and Data Engineering.
 
 Machine learning models work better when the data is clean and on a similar scale.
 
